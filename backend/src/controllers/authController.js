@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const generateToken = require("../utils/generateToken");
 
 exports.register = async (req, res) => {
     try {
@@ -17,7 +18,13 @@ exports.register = async (req, res) => {
         const user = await User.create({name, email, passwordHash});
         return res.status(201).json({
             message: 'Registred successfully',
-            user: {id: user._id, name: user.name, email: user.email, role: user.role}
+            user: {
+                id: user._id,
+                name: user.name, 
+                email: user.email, 
+                role: user.role
+            },
+            token: generateToken(user._id),
         });
     } catch (err) {
         console.error('Register error:', err);
@@ -41,7 +48,13 @@ exports.login = async (req, res) => {
         //Day 1 return user info; we'll add tokens later.
         return res.json({
             message: 'Login successful',
-            user: {id: user._id, name: user.name, email: user.email, role: user.role}
+            user: {
+                id: user._id, 
+                name: user.name, 
+                email: user.email, 
+                role: user.role
+            },
+            token: generateToken(user._id),
         });
     } catch (err) {
         console.error('Login error:', err);
