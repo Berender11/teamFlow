@@ -1,8 +1,7 @@
 const jwt = require("jsonwebtoken");
-const user = require("../models/User");
 const User = require("../models/User");
 
-const protect = async (req, resizeBy, next) => {
+const protect = async (req, res, next) => {
     let token;
 
     if(
@@ -22,7 +21,7 @@ const protect = async (req, resizeBy, next) => {
     }
 
     if (!token) {
-        res.status(402).json({ message: "Not authorized, no token" });
+        res.status(401).json({ message: "Not authorized, no token" });
     }
 };
 
